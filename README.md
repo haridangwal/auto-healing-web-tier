@@ -222,18 +222,4 @@ A clear incremental commit history could look like this:
 8. feat: add optional containerised page support
 ```
 
-## Effort breakdown
 
-Target effort: approximately 7 to 8 focused hours.
-
-Suggested split:
-
-| Activity | Approx time |
-| --- | ---: |
-| Requirements review and design | 45 minutes |
-| Terraform network module | 60 minutes |
-| Terraform web tier module | 90 minutes |
-| User data and optional Docker path | 60 minutes |
-| README and architecture diagram | 90 minutes |
-| Pipeline and validation | 45 minutes |
-| Cleanup, formatting and commit history | 60 minutes |
