@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Auto-healing web tier">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="user" value="User / Browser" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="180" width="140" height="60" as="geometry"/></mxCell>
+        <mxCell id="alb" value="Application Load Balancer&#xa;HTTP :80" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="260" y="170" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="tg" value="Target Group&#xa;HTTP Health Checks" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="530" y="170" width="190" height="80" as="geometry"/></mxCell>
+        <mxCell id="ec2a" value="EC2 Instance A&#xa;NGINX" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="820" y="90" width="170" height="70" as="geometry"/></mxCell>
+        <mxCell id="ec2b" value="EC2 Instance B&#xa;NGINX" style="rounded=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="820" y="260" width="170" height="70" as="geometry"/></mxCell>
+        <mxCell id="asg" value="Auto Scaling Group&#xa;Desired capacity = 2&#xa;Replaces failed instances" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;" vertex="1" parent="1"><mxGeometry x="520" y="360" width="240" height="100" as="geometry"/></mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" target="alb"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="alb" target="tg"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="tg" target="ec2a"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="tg" target="ec2b"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="asg" target="ec2a" style="dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="asg" target="ec2b" style="dashed=1;"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

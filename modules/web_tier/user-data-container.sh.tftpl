@@ -1,0 +1,9 @@
+#!/bin/bash
+set -euxo pipefail
+
+dnf update -y
+dnf install -y docker
+systemctl enable docker
+systemctl start docker
+docker pull ${container_image}
+docker run --name web -d --restart unless-stopped -p 80:80 ${container_image}

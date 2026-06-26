@@ -1,0 +1,9 @@
+flowchart LR
+  user[User / Browser] --> alb[Application Load Balancer :80]
+  alb --> tg[Target Group + HTTP Health Checks]
+  tg --> ec2a[EC2 Instance A / NGINX]
+  tg --> ec2b[EC2 Instance B / NGINX]
+  asg[Auto Scaling Group desired capacity = 2] -. replaces terminated or unhealthy instance .-> ec2a
+  asg -. maintains N + 1 capacity .-> ec2b
+  subnets[Two public subnets across two AZs] --- ec2a
+  subnets --- ec2b
